@@ -22,7 +22,7 @@ steps:
 
 - task: PublishPipelineArtifact@1
   inputs:
-    targetPath: 'dist'
+    targetPath: 'build'
     artifactName: 'react-app'
   displayName: 'Publish Build Artifact'
 
