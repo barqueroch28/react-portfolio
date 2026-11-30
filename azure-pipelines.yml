@@ -16,7 +16,7 @@ steps:
   displayName: 'Install Node.js'
 - task: PublishPipelineArtifact@1
   inputs:
-    targetPath: 'dist'
+    targetPath: '/work/_temp/8d526cd7-c26b-48d7-a4c3-05e3fc51f12a'
     artifactName: 'react-app'
   displayName: 'Publish Build Artifact'
 
