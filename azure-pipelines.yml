@@ -14,21 +14,16 @@ steps:
   inputs:
     versionSpec: '20.x'
   displayName: 'Install Node.js'
-- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: '/work/_temp/8d526cd7-c26b-48d7-a4c3-05e3fc51f12a'
-    artifactName: 'react-app'
-  displayName: 'Publish Build Artifact'
 
 - script: |
     npm install
     npm run build
   displayName: 'npm install and build'
-- script: |
-    echo "Listing project files:"
-    ls -la
 
-    echo "Searching for build output:"
-    find . -maxdepth 3 -type d
-  displayName: 'Inspect build output'
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: 'dist'
+    artifactName: 'react-app'
+  displayName: 'Publish Build Artifact'
+
 
