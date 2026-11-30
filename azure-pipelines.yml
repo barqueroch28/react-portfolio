@@ -14,8 +14,14 @@ steps:
   inputs:
     versionSpec: '20.x'
   displayName: 'Install Node.js'
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: 'dist'
+    artifactName: 'react-app'
+  displayName: 'Publish Build Artifact'
 
 - script: |
     npm install
     npm run build
   displayName: 'npm install and build'
+
