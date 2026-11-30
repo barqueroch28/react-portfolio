@@ -20,9 +20,24 @@ steps:
     npm run build
   displayName: 'npm install and build'
 
+- script: |
+    if [ -d "dist" ] && [ -n "$(ls -A dist)" ]; then
+      OUT="$(System.DefaultWorkingDirectory)/dist"
+    elif [ -d "build" ] && [ -n "$(ls -A build)" ]; then
+      OUT="$(System.DefaultWorkingDirectory)/build"
+    else
+      echo "##vso[task.logissue type=error]No se encontró dist/ ni build/ (o están vacías)"
+      ls -la
+      exit 1
+    fi
+    echo "Carpeta de salida detectada: $OUT"
+    echo "##vso[task.setvariable variable=buildOutputDir]$OUT"
+  displayName: 'Detectar y validar carpeta de salida'
+  workingDirectory: $(System.DefaultWorkingDirectory)
+
 - task: PublishPipelineArtifact@1
   inputs:
-    targetPath: 'build'
+    targetPath: '$(buildOutputDir)'
     artifactName: 'react-app'
   displayName: 'Publish Build Artifact'
 
